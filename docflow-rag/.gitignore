@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment variables (contains API keys!)
+.env
+
+# Data (runtime generated)
+data/*.db
+data/*.pkl
+data/bm25_index.pkl
+
+# Results (generated)
+*.json
+!package.json
+
+# Models cache
+models/
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+qdrant_data/

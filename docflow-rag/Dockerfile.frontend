@@ -1,0 +1,26 @@
+# ============================================================================
+# DocFlow RAG — Streamlit 前端 Dockerfile
+# ============================================================================
+# 轻量级镜像，只装 Streamlit + requests，不需要 PyTorch 等重型依赖
+# ============================================================================
+
+FROM python:3.11-slim
+
+WORKDIR /code
+
+# 只安装前端需要的依赖
+RUN pip install --no-cache-dir streamlit requests
+
+# 复制前端代码
+COPY frontend/ ./frontend/
+
+# 暴露 Streamlit 默认端口
+EXPOSE 8500
+
+# 启动 Streamlit
+# --server.address 0.0.0.0: 允许容器外部访问
+# --server.headless true: 不尝试打开浏览器（容器中没有浏览器）
+CMD ["streamlit", "run", "frontend/app.py", \
+     "--server.address", "0.0.0.0", \
+     "--server.port", "8500", \
+     "--server.headless", "true"]

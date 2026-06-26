@@ -1,0 +1,42 @@
+# Web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Vector database
+qdrant-client>=1.7.0
+
+# Embedding & Reranking
+sentence-transformers>=2.2.0
+rank-bm25>=0.2.2
+FlagEmbedding>=1.2.0
+
+# LLM (GLM-4-Flash via OpenAI-compatible API)
+openai>=1.6.0
+
+# Document processing
+langchain>=0.1.0
+langchain-community>=0.0.10
+pypdf>=3.17.0
+python-docx>=1.1.0
+jieba>=0.42.1
+
+# Evaluation
+ragas>=0.1.0
+datasets>=2.16.0
+
+# Frontend
+streamlit>=1.30.0
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.25.0
+
+# Agentic RAG dependencies
+langgraph>=0.2.0
+langchain-core>=0.3.0
+
+# Testing
+pytest>=7.4.0

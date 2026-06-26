@@ -1,0 +1,65 @@
+# ============================================================================
+# DocFlow RAG — Docker Compose
+# ============================================================================
+# 三个服务：
+#   qdrant    — 向量数据库（端口 6333/6334）
+#   app       — FastAPI 后端（端口 8000）
+#   frontend  — Streamlit 前端（端口 8501）
+#
+# 启动：docker-compose up -d
+# 停止：docker-compose down
+# 查看日志：docker-compose logs -f app
+# ============================================================================
+
+services:
+  # -------------------------------------------------------------------------
+  # Qdrant 向量数据库
+  # -------------------------------------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"   # HTTP API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage    # 持久化向量数据
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    restart: unless-stopped
+
+  # -------------------------------------------------------------------------
+  # FastAPI 后端
+  # -------------------------------------------------------------------------
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/code/data              # 持久化 BM25 索引
+    env_file:
+      - .env
+    environment:
+      # Docker 内部网络中，Qdrant 的主机名是服务名 "qdrant"
+      # 覆盖 .env 中的 localhost 为 Docker 服务名
+      - QDRANT_HOST=qdrant
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  # -------------------------------------------------------------------------
+  # Streamlit 前端
+  # -------------------------------------------------------------------------
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8500:8500"
+    environment:
+      # 前端通过 Docker 内部网络访问后端
+      - BACKEND_URL=http://app:8000
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
